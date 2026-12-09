@@ -23,6 +23,20 @@ public class Oportunidad {
     private String potencial;
     @NotBlank private String estado;
     @Column(length = 1000) private String observaciones;
+
+    // Deben llamarse igual que en OportunidadEntity de la app
+    private String fechaEvento = "";
+    private String comuna = "";
+    private String organizacion = "";
+    private String contactoNombre = "";
+    private String contactoMedio = "";
+    private String publicoEsperado = "";
+    private String responsable = "";
+    @Column(length = 1000) private String proximaAccion = "";
+    @Column(length = 1000) private String condicionesActivacion = "";
+    @Column(length = 1000) private String resultadoActivacion = "";
+    @Column(length = 2000) private String historialCambios = "";
+
     private Double latitud;
     private Double longitud;
     private String fotoPath;
