@@ -22,4 +22,10 @@ interface OportunidadDao {
 
     @Delete
     suspend fun eliminar(oportunidad: OportunidadEntity)
+
+    @Query("DELETE FROM oportunidades")
+    suspend fun vaciar()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun guardarTodas(oportunidades: List<OportunidadEntity>)
 }

@@ -22,14 +22,17 @@ import com.example.gestioneventos.ui.oportunidad.OportunidadViewModel
 import com.example.gestioneventos.ui.oportunidad.ScreenCatalogoExterno
 import com.example.gestioneventos.ui.oportunidad.ScreenFormularioOportunidad
 import com.example.gestioneventos.ui.oportunidad.ScreenListaOportunidades
-
+import com.example.gestioneventos.data.remote.RetrofitClient
 @Composable
 fun AppNav(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
 
     val context = LocalContext.current.applicationContext
     val repository = remember {
-        OportunidadRepository(AppDatabase.getDatabase(context).oportunidadDao())
+        OportunidadRepository(
+            AppDatabase.getDatabase(context).oportunidadDao(),
+            RetrofitClient.api
+        )
     }
     val oportunidadViewModel: OportunidadViewModel = viewModel(
         factory = OportunidadViewModel.Factory(repository)

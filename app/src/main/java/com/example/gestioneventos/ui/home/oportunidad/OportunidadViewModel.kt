@@ -1,5 +1,6 @@
 package com.example.gestioneventos.ui.oportunidad
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -113,6 +114,19 @@ class OportunidadViewModel(
 
     fun onFiltroEstadoChange(filtro: String) {
         _filtroEstado.value = filtro
+    }
+
+    init { sincronizar() }
+
+    fun sincronizar() {
+        viewModelScope.launch {
+            try {
+                repository.sincronizar()
+            } catch (e: Exception) {
+                Log.e("Sync", "Fallo al sincronizar", e)
+                // Sin conexión: la UI sigue mostrando lo que hay en la caché local
+            }
+        }
     }
 
     // ---------- Carga del formulario ----------
@@ -238,10 +252,21 @@ class OportunidadViewModel(
             .filter { it.isNotBlank() }
             .joinToString("\n")
 
-        _uiState.value = validado.copy(guardando = true, historialCambios = nuevoHistorial)
+        val aGuardar = validado.copy(historialCambios = nuevoHistorial)
+        _uiState.value = aGuardar.copy(guardando = true)
         viewModelScope.launch {
-            repository.guardar(_uiState.value.toEntity())
-            _uiState.update { it.copy(guardando = false, guardadoExitosamente = true) }
+            try {
+                repository.guardar(aGuardar.toEntity())
+                _uiState.update { it.copy(guardando = false, guardadoExitosamente = true) }
+            } catch (e: Exception) {
+                Log.e("Sync", "Fallo al guardar", e)
+                _uiState.update {
+                    it.copy(
+                        guardando = false,
+                        mensajeRecurso = "No se pudo guardar: ${e::class.simpleName} - ${e.message}"
+                    )
+                }
+            }
         }
     }
 
@@ -250,28 +275,45 @@ class OportunidadViewModel(
     // ---------- Acciones rápidas de Supervisión / Gestión ----------
 
     fun cambiarEstado(oportunidad: OportunidadEntity, nuevoEstado: String) {
-        val log = "${oportunidad.historialCambios}\n• Cambio rápido de estado a '$nuevoEstado'".trim()
         viewModelScope.launch {
-            repository.guardar(oportunidad.copy(estado = nuevoEstado, historialCambios = log))
+            try {
+                repository.guardar(oportunidad.copy(estado = nuevoEstado))
+            } catch (e: Exception) {
+                Log.e("Sync", "Fallo al cambiar estado", e)
+            }
         }
     }
 
     fun reasignarResponsable(oportunidad: OportunidadEntity, nuevoResponsable: String) {
         val log = "${oportunidad.historialCambios}\n• Reasignada a '$nuevoResponsable'".trim()
         viewModelScope.launch {
-            repository.guardar(oportunidad.copy(responsable = nuevoResponsable, historialCambios = log))
+            try {
+                repository.guardar(oportunidad.copy(responsable = nuevoResponsable, historialCambios = log))
+            } catch (e: Exception) {
+                Log.e("Sync", "Fallo al reasignar", e)
+            }
         }
     }
 
     fun cambiarPrioridad(oportunidad: OportunidadEntity, nuevaPrioridad: String) {
         val log = "${oportunidad.historialCambios}\n• Prioridad ajustada a '$nuevaPrioridad'".trim()
         viewModelScope.launch {
-            repository.guardar(oportunidad.copy(prioridad = nuevaPrioridad, historialCambios = log))
+            try {
+                repository.guardar(oportunidad.copy(prioridad = nuevaPrioridad, historialCambios = log))
+            } catch (e: Exception) {
+                Log.e("Sync", "Fallo al cambiar prioridad", e)
+            }
         }
     }
 
     fun eliminar(oportunidad: OportunidadEntity) {
-        viewModelScope.launch { repository.eliminar(oportunidad) }
+        viewModelScope.launch {
+            try {
+                repository.eliminar(oportunidad)
+            } catch (e: Exception) {
+                Log.e("Sync", "Fallo al eliminar", e)
+            }
+        }
     }
 
     // ---------- Validaciones ----------
