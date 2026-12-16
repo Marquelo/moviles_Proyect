@@ -46,21 +46,21 @@ moviles_Proyect/
 
 ### Propios (microservicio `oportunidades-service`, puerto 8080)
 
-| Método | Endpoint | Descripción | Respuesta |
-|---|---|---|---|
-| GET | `/api/oportunidades` | Lista todas las oportunidades | 200 |
-| GET | `/api/oportunidades/{id}` | Obtiene una oportunidad | 200 / 404 |
-| POST | `/api/oportunidades` | Crea una oportunidad | 201 / 400 |
-| PUT | `/api/oportunidades/{id}` | Actualiza una oportunidad | 200 / 404 / 400 |
-| DELETE | `/api/oportunidades/{id}` | Elimina una oportunidad | 204 / 404 |
+| Método | Endpoint                  | Descripción                   | Respuesta       |
+| ------ | ------------------------- | ----------------------------- | --------------- |
+| GET    | `/api/oportunidades`      | Lista todas las oportunidades | 200             |
+| GET    | `/api/oportunidades/{id}` | Obtiene una oportunidad       | 200 / 404       |
+| POST   | `/api/oportunidades`      | Crea una oportunidad          | 201 / 400       |
+| PUT    | `/api/oportunidades/{id}` | Actualiza una oportunidad     | 200 / 404 / 400 |
+| DELETE | `/api/oportunidades/{id}` | Elimina una oportunidad       | 204 / 404       |
 
 Los campos `nombre`, `tipo`, `prioridad` y `estado` son obligatorios (si faltan, responde 400).
 
 ### Externos
 
-| Método | Endpoint | Uso |
-|---|---|---|
-| GET | `https://jsonplaceholder.typicode.com/posts` | Alimenta el "Catálogo de Eventos Externos" |
+| Método | Endpoint                                     | Uso                                        |
+| ------ | -------------------------------------------- | ------------------------------------------ |
+| GET    | `https://jsonplaceholder.typicode.com/posts` | Alimenta el "Catálogo de Eventos Externos" |
 
 ## Instrucciones para ejecutar el proyecto
 
@@ -81,7 +81,7 @@ Los campos `nombre`, `tipo`, `prioridad` y `estado` son obligatorios (si faltan,
 2. Inicia un emulador (Android 7.0 / API 24 o superior).
 3. Conecta el emulador con el backend antes de abrir la app:
    ```
-   adb reverse tcp:8080 tcp:8080
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:8080 tcp:8080
    ```
    La URL base está en `data/remote/RetrofitCliente.kt` (`http://localhost:8080/`). Con otro emulador sin ese comando se puede usar `http://10.0.2.2:8080/`, y en un celular físico la IP de la PC en la misma red.
 4. Ejecuta la app con ▶ y entra con las credenciales de abajo.
@@ -96,12 +96,12 @@ Clases de prueba: `LoginViewModelTest`, `OportunidadViewModelTest` y `EventosExt
 
 ### Credenciales de prueba
 
-| Rol | Usuario | Contraseña |
-|---|---|---|
-| Ejecutivo | ejecutivo@agencia.cl | 1234 |
-| Supervisor | supervisor@agencia.cl | 1234 |
-| Marketing | marketing@agencia.cl | 1234 |
-| Directivo | admin | 123 |
+| Rol        | Usuario               | Contraseña |
+| ---------- | --------------------- | ---------- |
+| Ejecutivo  | ejecutivo@agencia.cl  | 1234       |
+| Supervisor | supervisor@agencia.cl | 1234       |
+| Marketing  | marketing@agencia.cl  | 1234       |
+| Directivo  | admin                 | 123        |
 
 ## APK firmado y llave de firma
 
