@@ -131,7 +131,7 @@ Verificación de la firma (`apksigner verify --verbose --print-certs`):
 
 - **Repositorio:** https://github.com/Marquelo/moviles_Proyect
 - **Commits por persona:** https://github.com/Marquelo/moviles_Proyect/commits/main (también con `git shortlog -sn`)
-- **Tablero Trello:** https://trello.com/b/CXWUzGBM/manejooportunidades
+- **Tablero Trello:** https://trello.com/b/uxQq7UMk/manejooportunidades
 
 Reparto del trabajo: diseño de UI, ViewModels y validaciones, navegación y roles, microservicio Spring Boot, integración con Retrofit, pruebas unitarias y firma del APK.
 
